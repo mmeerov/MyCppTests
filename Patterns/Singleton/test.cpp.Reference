@@ -1,0 +1,49 @@
+#include <iostream>
+
+using std::cout;
+
+class TcSingleton
+{
+   private:
+      TcSingleton() { cout << "Private ctor()\n"; }
+      ~TcSingleton() { cout << "Private dtor()\n"; }
+
+   public:
+      TcSingleton(const TcSingleton&) = delete;
+      TcSingleton& operator= (const TcSingleton&) = delete;
+
+      static TcSingleton& getInstance()
+      {
+         static TcSingleton refToClass;
+
+         return refToClass;
+      }
+
+      void Print() { cout << "Print()\n"; }
+
+      void PrintConst() const{ cout << "PrintConst()\n"; }
+};
+
+
+int main()
+{
+   // IMPORTANT: the instance MUST be created as reference
+   //            because copy ctor is deleted
+   TcSingleton& refSingleton = TcSingleton::getInstance();
+   refSingleton.Print();
+   // the same as
+   TcSingleton::getInstance().Print();
+
+   // To move the reference of the class you should use rvalue-referece
+   TcSingleton&& refSingleton2 = std::move(refSingleton);
+   refSingleton2.Print();
+
+   // If moving reference to the class to const reference, the methods
+   // called by user must be const
+   const TcSingleton& refSingleton3 = std::move(refSingleton2);
+   refSingleton3.PrintConst();
+
+   return (0);
+}
+
+// vim:st=3:sw=3:et:
