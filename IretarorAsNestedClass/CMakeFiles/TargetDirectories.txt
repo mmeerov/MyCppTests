@@ -1,3 +1,0 @@
-/home/mmeer/MyTests/CPP/IretarorAsNestedClass/CMakeFiles/rebuild_cache.dir
-/home/mmeer/MyTests/CPP/IretarorAsNestedClass/CMakeFiles/edit_cache.dir
-/home/mmeer/MyTests/CPP/IretarorAsNestedClass/CMakeFiles/test.exe.dir
