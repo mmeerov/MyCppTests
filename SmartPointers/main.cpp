@@ -1,9 +1,16 @@
 #include "MySharedPtr.hpp"
+#include "MyUniquePtr.hpp"
 #include <iostream>
 #include <memory>
 
 int main()
 {
+    // Unique pointer
+    TcMyUniquePtr<int> uniqPtrInt (new int(50));
+    uniqPtrInt.print();
+
+    // Shared pointer
+
     TcMySharedPtr<int> sharedPtr(new int(42));
     
     std::cout << "Value: " << *sharedPtr << std::endl;
