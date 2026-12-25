@@ -15,7 +15,12 @@ public:
 
 	~TcMyUniquePtr();
 
-	void print();
+	T* get() { return m_pResource; }
+
+	T& operator*() { return *m_pResource; }
+	T* operator->() { return m_pResource; }
+
+	void print() const;
 };
 
 
@@ -33,7 +38,8 @@ TcMyUniquePtr<T>::~TcMyUniquePtr()
 }
 
 template <class T>
-void TcMyUniquePtr<T>::print()
+void TcMyUniquePtr<T>::print() const
 {
-	std::cout << "Pointer to resource is: " << this->m_pResource << std::endl;
+	std::cout << "UniquePtr resource: address=" << this->m_pResource
+	          << " value=" << *m_pResource << std::endl;
 }

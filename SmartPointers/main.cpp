@@ -8,6 +8,8 @@ int main()
     // Unique pointer
     TcMyUniquePtr<int> uniqPtrInt (new int(50));
     uniqPtrInt.print();
+    *uniqPtrInt = 100;
+    uniqPtrInt.print();
 
     // Shared pointer
 
@@ -26,7 +28,7 @@ int main()
     movedSharedPtr.PrintCounts();
     anotherSharedPtr.PrintCounts();
 
-    TcMySharedPtr<int> assignedSharedPtr(make_shared<int>(new int(100)));
+    TcMySharedPtr<int> assignedSharedPtr(make_shared<int>(120));
     assignedSharedPtr.PrintCounts();
 
     return 0;

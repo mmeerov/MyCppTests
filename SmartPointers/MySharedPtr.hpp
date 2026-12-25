@@ -185,9 +185,9 @@ TcMySharedPtr<T>::~TcMySharedPtr()
 }
 
 template <typename T>
-TcMySharedPtr<T> make_shared(T* ptr)
+TcMySharedPtr<T> make_shared(const T& value)
 {
     std::cout << "make_shared called\n";
 
-    return TcMySharedPtr<T>(ptr);
+    return TcMySharedPtr<T>(new T(value));
 }
